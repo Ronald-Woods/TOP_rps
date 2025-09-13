@@ -1,77 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Blank HTML Document</title>
+  <meta charset="UTF-8">
+  <title>Rock Paper Scissors</title>
+  <style>
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+    #results {
+      margin-top: 20px;
+      font-family: sans-serif;
+    }
+    .score {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
 </head>
 <body>
+  <h1>Rock Paper Scissors</h1>
 
-<script>
-// choices // 
-const choices = ["rock", "paper", "scissors"];
+  <!-- Buttons -->
+  <button id="rock">Rock</button>
+  <button id="paper">Paper</button>
+  <button id="scissors">Scissors</button>
 
-// function to get the computer's choice //
-function getComputerChoice() {
-    const randomIndex = Math.floor(Math.random() * choices.length);
-    return choices[randomIndex];
-}
+  <!-- Results display -->
+  <div id="results"></div>
+  <div class="score" id="score">Player: 0 | Computer: 0</div>
 
-// function to decide winner //
+  <script>
+    const choices = ["rock", "paper", "scissors"];
 
-function playRound(playerChoice, computerChoice) {
-    playerChoice = playerChoice.toLowerCase();
-    if (playerChoice === computerChoice) {
-        return "It's a tie!";
+    function getComputerChoice() {
+      const randomIndex = Math.floor(Math.random() * choices.length);
+      return choices[randomIndex];
     }
 
-    if (
+    function playRound(playerChoice, computerChoice) {
+      playerChoice = playerChoice.toLowerCase();
+      if (playerChoice === computerChoice) {
+        return "tie";
+      }
+
+      if (
         (playerChoice === "rock" && computerChoice === "scissors") ||
         (playerChoice === "paper" && computerChoice === "rock") ||
         (playerChoice === "scissors" && computerChoice === "paper")
-){
-    return `You win! ${playerChoice} beats ${computerChoice}`;
-} else {
-    return `You lose! ${computerChoice} beats ${playerChoice}`;
-}
-}
+      ) {
+        return "player";
+      } else {
+        return "computer";
+      }
+    }
 
-// Keep score
     let playerScore = 0;
     let computerScore = 0;
 
-    // Play 5 rounds
-    for (let i = 1; i <= 5; i++) {
-      const playerChoice = prompt(`Round ${i}: Rock, Paper, or Scissors?`);
+    const resultsDiv = document.querySelector("#results");
+    const scoreDiv = document.querySelector("#score");
+
+    function handleClick(playerChoice) {
+      if (playerScore >= 5 || computerScore >= 5) return; // Stop game if someone won
+
       const computerChoice = getComputerChoice();
-      const result = playRound(playerChoice, computerChoice);
+      const winner = playRound(playerChoice, computerChoice);
 
-      console.log(`Round ${i}`);
-      console.log("You chose:", playerChoice);
-      console.log("Computer chose:", computerChoice);
+      let resultMessage = `You chose ${playerChoice}, Computer chose ${computerChoice}. `;
 
-      if (result === "tie") {
-        console.log("It's a tie!");
-      } else if (result === "player") {
-        console.log("You win this round!");
+      if (winner === "tie") {
+        resultMessage += "It's a tie!";
+      } else if (winner === "player") {
         playerScore++;
+        resultMessage += "You win this round!";
       } else {
-        console.log("Computer wins this round!");
         computerScore++;
+        resultMessage += "Computer wins this round!";
       }
 
-      console.log(`Score → You: ${playerScore}, Computer: ${computerScore}`);
-      console.log("-------------------------");
+      // Update DOM
+      const p = document.createElement("p");
+      p.textContent = resultMessage;
+      resultsDiv.appendChild(p);
+
+      scoreDiv.textContent = `Player: ${playerScore} | Computer: ${computerScore}`;
+
+      // Check if someone reached 5 points
+      if (playerScore === 5) {
+        const winnerMsg = document.createElement("h2");
+        winnerMsg.textContent = "🎉 You won the game!";
+        resultsDiv.appendChild(winnerMsg);
+      } else if (computerScore === 5) {
+        const winnerMsg = document.createElement("h2");
+        winnerMsg.textContent = "💻 Computer won the game!";
+        resultsDiv.appendChild(winnerMsg);
+      }
     }
 
-    // Final winner
-    console.log("Final Results:");
-    if (playerScore > computerScore) {
-      console.log("🎉 You win the game!");
-    } else if (computerScore > playerScore) {
-      console.log("💻 Computer wins the game!");
-    } else {
-      console.log("🤝 It's a tie game!");
-    }
+    // Add event listeners to buttons
+    document.querySelector("#rock").addEventListener("click", () => handleClick("rock"));
+    document.querySelector("#paper").addEventListener("click", () => handleClick("paper"));
+    document.querySelector("#scissors").addEventListener("click", () => handleClick("scissors"));
   </script>
 </body>
 </html>
