@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blank HTML Document</title>
+</head>
+<body>
+
+<script>
+// choices // 
+const choices = ["rock", "paper", "scissors"];
+
+// function to get the computer's choice //
+function getComputerChoice() {
+    const randomIndex = Math.floor(Math.random() * choices.length);
+    return choices[randomIndex];
+}
+
+// function to decide winner //
+
+function playRound(playerChoice, computerChoice) {
+    playerChoice = playerChoice.toLowerCase();
+    if (playerChoice === computerChoice) {
+        return "It's a tie!";
+    }
+
+    if (
+        (playerChoice === "rock" && computerChoice === "scissors") ||
+        (playerChoice === "paper" && computerChoice === "rock") ||
+        (playerChoice === "scissors" && computerChoice === "paper")
+){
+    return `You win! ${playerChoice} beats ${computerChoice}`;
+} else {
+    return `You lose! ${computerChoice} beats ${playerChoice}`;
+}
+}
+
+// Keep score
+    let playerScore = 0;
+    let computerScore = 0;
+
+    // Play 5 rounds
+    for (let i = 1; i <= 5; i++) {
+      const playerChoice = prompt(`Round ${i}: Rock, Paper, or Scissors?`);
+      const computerChoice = getComputerChoice();
+      const result = playRound(playerChoice, computerChoice);
+
+      console.log(`Round ${i}`);
+      console.log("You chose:", playerChoice);
+      console.log("Computer chose:", computerChoice);
+
+      if (result === "tie") {
+        console.log("It's a tie!");
+      } else if (result === "player") {
+        console.log("You win this round!");
+        playerScore++;
+      } else {
+        console.log("Computer wins this round!");
+        computerScore++;
+      }
+
+      console.log(`Score → You: ${playerScore}, Computer: ${computerScore}`);
+      console.log("-------------------------");
+    }
+
+    // Final winner
+    console.log("Final Results:");
+    if (playerScore > computerScore) {
+      console.log("🎉 You win the game!");
+    } else if (computerScore > playerScore) {
+      console.log("💻 Computer wins the game!");
+    } else {
+      console.log("🤝 It's a tie game!");
+    }
+  </script>
+</body>
+</html>
